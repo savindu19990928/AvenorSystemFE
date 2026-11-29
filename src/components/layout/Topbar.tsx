@@ -45,6 +45,7 @@ export function Topbar({ onMenu }: {onMenu: () => void;}) {
         <MenuIcon className="h-5 w-5" />
       </button>
 
+      {role && role !== 'PRODUCT_MANAGER' &&
       <form onSubmit={submit} className="relative hidden max-w-sm flex-1 sm:block" role="search">
         <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" aria-hidden="true" />
         <input
@@ -55,6 +56,7 @@ export function Topbar({ onMenu }: {onMenu: () => void;}) {
           className="h-9 w-full rounded-lg border border-line bg-canvas pl-9 pr-3 text-sm outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-faint focus:border-accent focus:bg-surface focus:ring-2 focus:ring-accent/20" />
         
       </form>
+      }
 
       <div className="ml-auto flex items-center gap-2">
         <div className="hidden items-center rounded-lg border border-line bg-canvas p-0.5 md:flex" role="radiogroup" aria-label="Brand scope">

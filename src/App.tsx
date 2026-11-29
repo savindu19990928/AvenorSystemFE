@@ -22,6 +22,7 @@ import { CatalogPage } from './pages/operations/Catalog';
 import { MaterialsPage } from './pages/operations/Materials';
 import { DeliveriesPage } from './pages/operations/Deliveries';
 import { InvoicesPage } from './pages/finance/Invoices';
+import { BillsPage } from './pages/finance/Bills';
 import { PaymentsPage } from './pages/finance/Payments';
 import { ProfitPage } from './pages/finance/Profit';
 import { ReportsPage } from './pages/finance/Reports';
@@ -65,8 +66,8 @@ export function App() {
             <Route path="customers" element={<RequireRole roles={['ADMIN', 'SALES', 'ACCOUNTS', 'DELIVERY', 'PRODUCTION']}><Customers /></RequireRole>} />
             <Route path="customers/:id" element={<RequireRole roles={['ADMIN', 'SALES', 'ACCOUNTS', 'DELIVERY', 'PRODUCTION']}><CustomerDetailPage /></RequireRole>} />
             <Route path="quotations" element={<RequireRole roles={['ADMIN', 'SALES', 'ACCOUNTS']}><Quotations /></RequireRole>} />
-            <Route path="orders" element={<Orders />} />
-            <Route path="orders/:id" element={<OrderDetailPage />} />
+            <Route path="orders" element={<RequireRole roles={['ADMIN', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY']}><Orders /></RequireRole>} />
+            <Route path="orders/:id" element={<RequireRole roles={['ADMIN', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY']}><OrderDetailPage /></RequireRole>} />
             <Route path="artwork" element={<RequireRole roles={['ADMIN', 'SALES', 'PRODUCTION']}><ArtworkPage /></RequireRole>} />
             <Route path="production" element={<RequireRole roles={['ADMIN', 'SALES', 'PRODUCTION']}><ProductionPage /></RequireRole>} />
             <Route path="inventory" element={<RequireRole roles={['ADMIN', 'STORE_KEEPER', 'SALES', 'PRODUCTION']}><InventoryPage /></RequireRole>} />
@@ -74,6 +75,7 @@ export function App() {
             <Route path="catalog" element={<CatalogPage />} />
             <Route path="delivery" element={<RequireRole roles={['ADMIN', 'DELIVERY', 'SALES']}><DeliveriesPage /></RequireRole>} />
             <Route path="invoices" element={<RequireRole roles={['ADMIN', 'ACCOUNTS']}><InvoicesPage /></RequireRole>} />
+            <Route path="bills" element={<RequireRole roles={['ADMIN', 'ACCOUNTS']}><BillsPage /></RequireRole>} />
             <Route path="payments" element={<RequireRole roles={['ADMIN', 'ACCOUNTS']}><PaymentsPage /></RequireRole>} />
             <Route path="profit" element={<RequireRole roles={['ADMIN', 'ACCOUNTS']}><ProfitPage /></RequireRole>} />
             <Route path="reports" element={<RequireRole roles={['ADMIN', 'SALES', 'ACCOUNTS']}><ReportsPage /></RequireRole>} />

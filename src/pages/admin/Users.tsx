@@ -18,6 +18,7 @@ import { inputClass } from '../../utils/styles';
 
 const ACCESS: Record<string, string> = {
   ADMIN: 'Full system access and approvals',
+  PRODUCT_MANAGER: 'Full CRUD management for products and product specifications',
   SALES: 'Customers, inquiries, quotations and orders',
   PRODUCTION: 'Production stages and quantities',
   STORE_KEEPER: 'Inventory and stock movements',
@@ -47,7 +48,7 @@ export function UsersPage() {
     <div>
       <PageHeader
         title="Staff & roles"
-        description="Six roles control what each person can see and which order stages they can move."
+        description="Seven roles control what each person can see, edit, and move across workflows."
         actions={<Button variant="primary" icon={UserPlusIcon} onClick={() => setEditing('new')}>New account</Button>} />
       
       <Panel flush>

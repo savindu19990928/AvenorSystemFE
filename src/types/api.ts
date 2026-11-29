@@ -1,4 +1,4 @@
-export type Role = 'ADMIN' | 'SALES' | 'PRODUCTION' | 'STORE_KEEPER' | 'ACCOUNTS' | 'DELIVERY';
+export type Role = 'ADMIN' | 'PRODUCT_MANAGER' | 'SALES' | 'PRODUCTION' | 'STORE_KEEPER' | 'ACCOUNTS' | 'DELIVERY';
 export type Money = string;
 
 export interface AuthUser {
@@ -100,6 +100,20 @@ export interface Inquiry {
   created_at: string;
 }
 
+export interface ProductSpecification {
+  id: number;
+  product: number;
+  product_name?: string;
+  product_code?: string;
+  brand?: number;
+  brand_name?: string;
+  size: string;
+  colour: string;
+  gsm: string;
+  additional_price: Money;
+  sku: string;
+}
+
 export interface Product {
   id: number;
   brand: number;
@@ -112,6 +126,12 @@ export interface Product {
   base_price: Money;
   description: string;
   is_active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface ProductDetail extends Product {
+  specifications: ProductSpecification[];
 }
 
 export interface InventoryItem {
@@ -226,6 +246,82 @@ export type OrderStatus =
 'ORDER_CLOSED' |
 'CANCELLED';
 
+export type OrderItemAdjustmentType =
+  | 'ADDED_ITEM'
+  | 'REMOVED_ITEM'
+  | 'ADDED_TO_EXISTING_QTY'
+  | 'REMOVED_FROM_EXISTING_QTY';
+
+export interface OrderItemAdjustment {
+  id: number;
+  order: number;
+  order_item: number | null;
+  order_item_id: number | null;
+  product: number | null;
+  product_name: string;
+  size: string;
+  colour: string;
+  fabric_gsm: string;
+  printing_method: string;
+  adjustment_type: OrderItemAdjustmentType;
+  adjustment_type_display?: string;
+  previous_quantity: number;
+  new_quantity: number;
+  quantity_delta: number;
+  added_quantity: number;
+  removed_quantity: number;
+  unit_price: Money;
+  previous_total_price: Money;
+  new_total_price: Money;
+  amount_delta: Money;
+  order_status_at_change: string;
+  after_production_started: boolean;
+  reason: string;
+  changed_by?: number | null;
+  changed_by_name?: string;
+  created_at: string;
+}
+
+export interface ItemAdjustmentsSummary {
+  has_adjustments: boolean;
+  total_adjustment_events: number;
+  added_later_items_count: number;
+  added_later_items_quantity: number;
+  added_later_items_amount: Money;
+  removed_later_items_count: number;
+  removed_later_items_quantity: number;
+  removed_later_items_amount: Money;
+  added_to_existing_count: number;
+  added_to_existing_quantity: number;
+  added_to_existing_amount: Money;
+  removed_from_existing_count: number;
+  removed_from_existing_quantity: number;
+  removed_from_existing_amount: Money;
+  net_quantity_delta: number;
+  net_amount_delta: Money;
+  adjustments_after_production_count: number;
+}
+
+export interface BillLineItem {
+  id?: number;
+  product_id?: number;
+  product_name: string;
+  description?: string;
+  size?: string;
+  colour?: string;
+  sizes?: string[];
+  colours?: string[];
+  fabric_gsm?: string;
+  printing_method?: string;
+  quantity: number;
+  unit_price: Money;
+  total_price: Money;
+  added_later?: boolean;
+  added_quantity_after_initial?: number;
+  removed_quantity_after_initial?: number;
+  added_after_production_started?: boolean;
+}
+
 export interface Order {
   id: number;
   order_id: string;
@@ -237,11 +333,16 @@ export interface Order {
   quotation?: number | null;
   status: OrderStatus;
   expected_delivery_date: string;
+  discount_amount?: Money;
+  special_discount_amount?: Money;
+  total_discount_amount?: Money;
   total_amount: Money;
   paid_amount: Money;
   balance_amount: Money;
+  overpaid_amount?: Money;
   created_by_name?: string;
   created_at?: string;
+  updated_at?: string;
 }
 
 export interface ArtworkSummary {
@@ -364,6 +465,7 @@ export interface Invoice {
   invoice_number: string;
   order?: number;
   order_code?: string;
+  quotation?: number | null;
   customer_name?: string;
   customer_company?: string;
   brand_name?: string;
@@ -371,37 +473,79 @@ export interface Invoice {
   due_date?: string;
   subtotal?: Money;
   discount_amount?: Money;
+  special_discount_amount?: Money;
+  special_discount_reason?: string;
+  special_discount_applied_at?: string | null;
+  special_discount_applied_by?: number | null;
+  special_discount_applied_by_name?: string;
+  total_discount_amount?: Money;
   tax_amount?: Money;
   delivery_fee?: Money;
   total_amount: Money;
   paid_amount: Money;
   balance_amount: Money;
+  overpaid_amount?: Money;
+  item_adjustments_summary?: ItemAdjustmentsSummary | null;
   status: string;
+  status_display?: string;
   brand?: number;
   customer?: number;
   deposit_percentage?: Money;
   deposit_amount?: Money;
   payment_terms?: string;
   is_deposit_only?: boolean;
+  notes?: string;
 }
 
 export interface Bill {
   id: number;
   bill_number: string;
-  invoice?: number;
-  invoice_number?: string;
+  invoice?: number | null;
+  invoice_number?: string | null;
   order?: number;
   order_code?: string;
+  order_status?: OrderStatus;
+  customer?: number;
   customer_name?: string;
   customer_company?: string;
+  brand?: number;
   brand_name?: string;
   amount: Money;
   is_deposit_only: boolean;
   deposit_percentage?: Money;
+  subtotal?: Money;
+  artwork_charges?: Money;
+  delivery_charges?: Money;
+  tax_amount?: Money;
+  discount_amount?: Money;
+  special_discount_amount?: Money;
+  special_discount_reason?: string;
+  special_discount_applied_at?: string | null;
+  special_discount_applied_by?: number | null;
+  special_discount_applied_by_name?: string;
+  total_discount_amount?: Money;
+  paid_amount?: Money;
   total_order_amount?: Money;
   balance_remaining?: Money;
+  overpaid_amount?: Money;
+  items?: BillLineItem[];
+  added_items?: OrderItemAdjustment[];
+  removed_items?: OrderItemAdjustment[];
+  added_to_existing_items?: OrderItemAdjustment[];
+  removed_from_existing_items?: OrderItemAdjustment[];
+  item_adjustments?: OrderItemAdjustment[];
+  item_adjustments_summary?: ItemAdjustmentsSummary;
   bill_date?: string;
   notes?: string;
+  status?: 'ISSUED' | 'CANCELLED' | string;
+  status_display?: string;
+  cancellation_reason?: string;
+  cancelled_at?: string | null;
+  cancelled_by?: number | null;
+  cancelled_by_name?: string;
+  created_by?: number | null;
+  created_by_name?: string;
+  created_at?: string;
 }
 
 export interface ConvertInvoiceResult {
@@ -441,6 +585,8 @@ export interface InvoiceLine {
 export interface InvoiceDetail extends Invoice {
   items?: InvoiceLine[];
   payments?: Payment[];
+  bills?: Bill[];
+  item_adjustments?: OrderItemAdjustment[];
 }
 
 export interface Payment {
@@ -497,15 +643,27 @@ export interface OrderDetail extends Order {
   customer_phone?: string;
   delivery_address?: string;
   printing_embroidery_requirements?: string;
+  special_instructions?: string;
   subtotal?: Money;
   artwork_charges?: Money;
   delivery_charges?: Money;
   discount_amount?: Money;
+  special_discount_amount?: Money;
+  special_discount_reason?: string;
+  special_discount_applied_at?: string | null;
+  special_discount_applied_by?: number | null;
+  special_discount_applied_by_name?: string;
+  total_discount_amount?: Money;
   tax_amount?: Money;
   deposit_required?: Money;
+  overpaid_amount?: Money;
+  has_started_production?: boolean;
+  is_order_completed?: boolean;
   production_process_order?: StageName[];
   start_from_stage?: StageName | null;
   items: LineItem[];
+  item_adjustments?: OrderItemAdjustment[];
+  item_adjustments_summary?: ItemAdjustmentsSummary;
   artworks?: ArtworkSummary[];
   stock_reservations?: StockReservation[];
   production_job?: ProductionJob | null;

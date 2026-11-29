@@ -51,6 +51,7 @@ export const STATUS_ROLES: Record<OrderStatus, Role[]> = {
 
 export const ROLE_LABELS: Record<Role, string> = {
   ADMIN: 'Admin',
+  PRODUCT_MANAGER: 'Product Manager',
   SALES: 'Sales',
   PRODUCTION: 'Production',
   STORE_KEEPER: 'Store Keeper',
@@ -58,7 +59,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   DELIVERY: 'Delivery'
 };
 
-export const ROLES: Role[] = ['ADMIN', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'];
+export const ROLES: Role[] = ['ADMIN', 'PRODUCT_MANAGER', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'];
 
 export const CUSTOMER_TYPES = [
 { value: 'CORPORATE', label: 'Corporate' },
@@ -109,9 +110,10 @@ export const DOCUMENT_TYPES = [
 export const PRODUCT_TYPES = [
 { value: 'TSHIRT', label: 'T-shirt' },
 { value: 'POLO', label: 'Polo' },
+{ value: 'OVERSIZED', label: 'Oversized' },
 { value: 'HOODIE', label: 'Hoodie' },
 { value: 'CAP', label: 'Cap' },
-{ value: 'TOTE_BAG', label: 'Tote bag' }];
+{ value: 'OTHER', label: 'Other' }];
 
 
 export const SIZES = ['XXS', 'XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL', '7XL'];

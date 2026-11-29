@@ -84,7 +84,8 @@ export const api = {
   list: async <T,>(path: string, query?: Query) => asList<T>(await apiRequest<unknown>(path, { query })),
   post: <T,>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'POST', body }),
   patch: <T,>(path: string, body: unknown) => apiRequest<T>(path, { method: 'PATCH', body }),
-  del: <T,>(path: string) => apiRequest<T>(path, { method: 'DELETE' })
+  put: <T,>(path: string, body: unknown) => apiRequest<T>(path, { method: 'PUT', body }),
+  del: <T,>(path: string, body?: unknown) => apiRequest<T>(path, { method: 'DELETE', body })
 };
 
 export function asList<T>(data: unknown): T[] {

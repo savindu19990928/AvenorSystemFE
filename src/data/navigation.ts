@@ -45,7 +45,7 @@ export const navGroups: NavGroup[] = [
   items: [
   { to: '/customers', label: 'Customers', icon: UsersIcon, roles: ['ADMIN', 'SALES', 'ACCOUNTS', 'DELIVERY', 'PRODUCTION'] },
   { to: '/quotations', label: 'Quotations', icon: FileTextIcon, roles: ['ADMIN', 'SALES', 'ACCOUNTS'] },
-  { to: '/orders', label: 'Orders', icon: PackageIcon, roles: 'ALL' }]
+  { to: '/orders', label: 'Orders', icon: PackageIcon, roles: ['ADMIN', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'] }]
 
 },
 {
@@ -63,6 +63,7 @@ export const navGroups: NavGroup[] = [
   label: 'Finance',
   items: [
   { to: '/invoices', label: 'Invoices', icon: ReceiptIcon, roles: ['ADMIN', 'ACCOUNTS'] },
+  { to: '/bills', label: 'Bills', icon: FileTextIcon, roles: ['ADMIN', 'ACCOUNTS'] },
   { to: '/payments', label: 'Payments', icon: WalletIcon, roles: ['ADMIN', 'ACCOUNTS'] },
   { to: '/profit', label: 'Profit & expenses', icon: TrendingUpIcon, roles: ['ADMIN', 'ACCOUNTS'] },
   { to: '/reports', label: 'Reports', icon: BarChart3Icon, roles: ['ADMIN', 'SALES', 'ACCOUNTS'] }]

@@ -5,7 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useBrands } from '../contexts/BrandContext';
 import { useApi } from '../hooks/useApi';
 import { api } from '../utils/api';
-import type { AlertsResponse, DashboardData, Order } from '../types/api';
+import type { AlertsResponse, DashboardData, Order, Product } from '../types/api';
 import { formatDate, formatMoney, humanize, toNumber } from '../utils/format';
 import { ORDER_PIPELINE } from '../data/workflow';
 import { Panel } from '../components/ui/Panel';
@@ -19,9 +19,18 @@ export function Dashboard() {
   const { user, hasRole } = useAuth();
   const { scope } = useBrands();
   const navigate = useNavigate();
+  const canViewOrders = hasRole('ADMIN', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY');
+  const isProductManager = hasRole('PRODUCT_MANAGER');
   const dash = useApi(() => api.get<DashboardData>('/api/analytics/dashboard/'), []);
   const alerts = useApi(() => api.get<AlertsResponse>('/api/analytics/alerts/', { for_my_role: true }), []);
-  const orders = useApi(() => api.list<Order>('/api/orders/orders/', { brand: scope }), [scope]);
+  const orders = useApi(
+    () => canViewOrders ? api.list<Order>('/api/orders/orders/', { brand: scope }) : Promise.resolve([] as Order[]),
+    [scope, canViewOrders]
+  );
+  const products = useApi(
+    () => isProductManager ? api.list<Product>('/api/catalog/products/', { brand: scope }) : Promise.resolve([] as Product[]),
+    [scope, isProductManager]
+  );
   const showFinance = hasRole('ADMIN', 'ACCOUNTS', 'SALES');
 
   const hour = new Date().getHours();
@@ -103,7 +112,7 @@ export function Dashboard() {
         }
       </div>
 
-      {dash.data &&
+      {dash.data && canViewOrders &&
       <div className="grid gap-6 lg:grid-cols-5">
           <Panel title="Orders by stage" description={`${dash.data.order_kpis.active_orders} active of ${dash.data.order_kpis.total_orders} total`} className="lg:col-span-3">
             <StageBreakdown breakdown={dash.data.order_kpis.status_breakdown} />
@@ -114,6 +123,7 @@ export function Dashboard() {
         </div>
       }
 
+      {canViewOrders ?
       <Panel title="Recent orders" flush actions={<Link to="/orders" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">All orders <ArrowRightIcon className="h-3 w-3" /></Link>}>
         <DataTable
           rows={orders.data ? orders.data.slice(0, 8) : null}
@@ -132,7 +142,26 @@ export function Dashboard() {
           { key: 'total', header: 'Total', align: 'right', render: (o) => formatMoney(o.total_amount) }]
           } />
         
+      </Panel> :
+      <Panel title="Product catalogue" flush actions={<Link to="/catalog" className="inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">Manage catalogue <ArrowRightIcon className="h-3 w-3" /></Link>}>
+        <DataTable
+          rows={products.data ? products.data.slice(0, 10) : null}
+          loading={products.loading}
+          error={products.error}
+          onRetry={products.reload}
+          getRowKey={(p) => p.id}
+          onRowClick={() => navigate('/catalog')}
+          emptyTitle="No products yet"
+          columns={[
+          { key: 'code', header: 'Code', render: (p) => <span className="font-mono text-xs font-medium">{p.code}</span> },
+          { key: 'name', header: 'Product', render: (p) => p.name },
+          { key: 'brand', header: 'Brand', render: (p) => <BrandTag name={p.brand_name} /> },
+          { key: 'type', header: 'Type', render: (p) => humanize(p.product_type) },
+          { key: 'gsm', header: 'GSM', render: (p) => p.default_gsm || '—' },
+          { key: 'price', header: 'Base price', align: 'right', render: (p) => formatMoney(p.base_price) }]
+          } />
       </Panel>
+      }
     </div>);
 
 }
