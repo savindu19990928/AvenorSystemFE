@@ -101,7 +101,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
       <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-[11px] text-white/50">
         <div>
-          <p className="font-medium text-white/70">Avenor (Pvt) Ltd</p>
+          <p className="font-medium text-white/70">Avenor Apparel (Pvt) Ltd</p>
           <p className="text-[10px] text-white/40">{appVersion ? `v${appVersion}` : 'Desktop'}</p>
         </div>
         {window.electron && (

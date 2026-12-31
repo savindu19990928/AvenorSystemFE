@@ -13,9 +13,15 @@ export function GemoraDeliveryNoteModal({ deliveryId, onClose }: { deliveryId: n
     [deliveryId]
   );
 
+  const rawCompany = data?.brand?.company?.trim();
+  const company =
+    !rawCompany || /^avenor\s*\(pvt\)\s*ltd$/i.test(rawCompany)
+      ? 'Avenor Apparel (Pvt) Ltd'
+      : rawCompany;
+
   const brand: BrandIdentity = {
     name: data?.brand?.name || 'Gemora',
-    company: data?.brand?.company || 'Avenor (Pvt) Ltd',
+    company,
     positioning: data?.brand?.positioning || 'Wholesale Clothing Brand',
     tone: 'standard',
     code: 'GEMORA',

@@ -18,9 +18,14 @@ export function useBrandIdentity(brandId?: number | null, brandName?: string | n
     ? (brand.logo.startsWith('http') || brand.logo.startsWith('data:') ? brand.logo : fileUrl(brand.logo))
     : undefined;
 
+  const rawCompany = (brand?.company_name ?? brands[0]?.company_name ?? '').trim();
+  const company = /^avenor\s*\(pvt\)\s*ltd$/i.test(rawCompany)
+    ? 'Avenor Apparel (Pvt) Ltd'
+    : rawCompany;
+
   return {
     name,
-    company: brand?.company_name ?? brands[0]?.company_name ?? '',
+    company,
     positioning: brand?.positioning,
     tone: !hasBrand ? 'neutral' : name.toLowerCase().includes('premium') ? 'premium' : 'standard',
     code,
