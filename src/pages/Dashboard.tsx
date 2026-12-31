@@ -117,8 +117,8 @@ export function Dashboard() {
           <Panel title="Orders by stage" description={`${dash.data.order_kpis.active_orders} active of ${dash.data.order_kpis.total_orders} total`} className="lg:col-span-3">
             <StageBreakdown breakdown={dash.data.order_kpis.status_breakdown} />
           </Panel>
-          <Panel title="Brand comparison" className="lg:col-span-2">
-            <BrandComparison rows={dash.data.brand_comparison} />
+          <Panel title="Zevora Custom summary" className="lg:col-span-2">
+            <BrandComparison rows={dash.data.brand_comparison.filter((r) => !r.brand_name.toLowerCase().includes('gemora'))} />
           </Panel>
         </div>
       }

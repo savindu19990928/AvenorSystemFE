@@ -50,7 +50,7 @@ export function ProfitPage() {
         description="Revenue − T-shirt cost − Printing − Labour − Packaging − Delivery − Other = Profit, by order, brand or month."
         actions={
         <>
-            <ReportExportActions spec={rows.length ? profitReport(rows, view, scopedBrand?.name ?? 'All brands') : null} brandId={scope} />
+            <ReportExportActions spec={rows.length ? profitReport(rows, view, scopedBrand?.name ?? 'Zevora Custom') : null} brandId={scope} />
             <Button variant="primary" icon={CoinsIcon} onClick={() => setAdding(true)}>Record expense</Button>
           </>
         } />

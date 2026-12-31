@@ -23,11 +23,10 @@ const TYPES: {value: ResourceType;label: string;hint: string;}[] = [
 const UNIT_SUGGESTIONS = ['Liters', 'pieces', 'meters', 'rolls', 'boxes', 'spools'];
 
 export function ResourceFormModal({ open, onClose, onCreated }: ResourceFormModalProps) {
-  const { brands } = useBrands();
+  const { zevoraBrand } = useBrands();
   const [type, setType] = useState<ResourceType>('FABRIC');
   const [name, setName] = useState('');
   const [unit, setUnit] = useState('');
-  const [brand, setBrand] = useState('');
   const [reorder, setReorder] = useState('');
   const [notes, setNotes] = useState('');
   const { run, pending, fieldErrors } = useAction();
@@ -37,7 +36,6 @@ export function ResourceFormModal({ open, onClose, onCreated }: ResourceFormModa
     setType('FABRIC');
     setName('');
     setUnit('');
-    setBrand('');
     setReorder('');
     setNotes('');
   }, [open]);
@@ -53,7 +51,7 @@ export function ResourceFormModal({ open, onClose, onCreated }: ResourceFormModa
         name: name.trim(),
         resource_type: type,
         ...(type === 'OTHER' ? { unit_of_measurement: unit.trim() } : {}),
-        brand: brand ? Number(brand) : null,
+        brand: zevoraBrand?.id ?? null,
         reorder_level: Number(reorder || 0).toFixed(2),
         notes: notes.trim()
       }),
@@ -139,13 +137,8 @@ export function ResourceFormModal({ open, onClose, onCreated }: ResourceFormModa
           </Field>
         </div>
 
-        <Field label="Brand" htmlFor="rs-brand" hint="Leave as shared if both brands use it">
-          <select id="rs-brand" className={inputClass} value={brand} onChange={(e) => setBrand(e.target.value)}>
-            <option value="">Shared by both brands</option>
-            {brands.map((b) =>
-            <option key={b.id} value={b.id}>{b.name}</option>
-            )}
-          </select>
+        <Field label="Brand" htmlFor="rs-brand" hint="Strictly assigned to Zevora Custom (isolated from Gemora)">
+          <input id="rs-brand" className={inputClass} value={zevoraBrand?.name ?? 'Zevora Custom'} disabled />
         </Field>
 
         <Field label="Notes" htmlFor="rs-notes">

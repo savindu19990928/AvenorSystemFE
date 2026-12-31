@@ -34,22 +34,22 @@ export function Login() {
           <span className="text-lg font-semibold">Avenor</span>
         </div>
         <div className="max-w-md">
-          <h1 className="text-3xl font-semibold leading-tight">Every order, from inquiry to closure, in one record.</h1>
+          <h1 className="text-3xl font-semibold leading-tight">Two isolated brands, each with its own complete workflow.</h1>
           <p className="mt-4 text-sm leading-relaxed text-white/60">
-            Quotations, artwork approval, stock, production, delivery, invoicing and payments — all linked to the Order ID and kept separate by brand.
+            Users, stock, payments, notifications, audit logs, and reports are strictly separated between Zevora Custom and Gemora. Only Superusers can switch between both systems.
           </p>
           <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 text-sm">
             <div>
-              <dt className="font-medium text-[#e8c996]">Premium Brand</dt>
-              <dd className="mt-1 text-white/55">High quality · 220 GSM</dd>
+              <dt className="font-medium text-[#a9c2e3]">Zevora Custom</dt>
+              <dd className="mt-1 text-white/55">Custom &amp; Promotional Apparel Manufacturing</dd>
             </div>
             <div>
-              <dt className="font-medium text-[#a9c2e3]">Standard Brand</dt>
-              <dd className="mt-1 text-white/55">Low cost · 160 GSM</dd>
+              <dt className="font-medium text-[#86d4bc]">Gemora</dt>
+              <dd className="mt-1 text-white/55">Wholesale Clothing Brand</dd>
             </div>
           </dl>
         </div>
-        <p className="text-xs text-white/40">Your Company (Pvt) Ltd · Internal staff only</p>
+        <p className="text-xs text-white/40">Avenor (Pvt) Ltd · Internal staff only</p>
       </section>
 
       <section className="flex items-center justify-center p-6">

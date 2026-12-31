@@ -1,4 +1,5 @@
-export type Role = 'ADMIN' | 'PRODUCT_MANAGER' | 'SALES' | 'PRODUCTION' | 'STORE_KEEPER' | 'ACCOUNTS' | 'DELIVERY';
+export type BrandCode = 'ZEVORA_CUSTOM' | 'GEMORA';
+export type Role = 'ADMIN' | 'PRODUCT_MANAGER' | 'SALES' | 'SALESMAN' | 'PRODUCTION' | 'STORE_KEEPER' | 'ACCOUNTS' | 'DELIVERY';
 export type Money = string;
 
 export interface AuthUser {
@@ -10,6 +11,14 @@ export interface AuthUser {
   role: Role;
   user_type: Role;
   role_display?: string;
+  user_type_display?: string;
+  brand?: number | null;
+  brand_id?: number | null;
+  brand_code?: BrandCode | null;
+  brand_name?: string | null;
+  is_superuser?: boolean;
+  is_staff?: boolean;
+  accessible_brands?: BrandCode[];
   department?: string;
   phone?: string;
   permissions?: string[];
@@ -680,6 +689,7 @@ export interface AuditEntry {
   action: string;
   object_repr?: string;
   order_id?: string | null;
+  brand_code?: BrandCode | null;
   brand_name?: string | null;
   field_name: string | null;
   old_value: string | null;

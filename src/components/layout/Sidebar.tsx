@@ -2,18 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { RefreshCwIcon } from 'lucide-react';
 import { toast } from 'sonner';
-import { navGroups, canAccess } from '../../data/navigation';
+import { zevoraNavGroups, gemoraNavGroups, canAccess } from '../../data/navigation';
 import { useAuth } from '../../contexts/AuthContext';
+import { useBrands } from '../../contexts/BrandContext';
 import { cx } from '../../utils/styles';
 
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
-  const { role } = useAuth();
+  const { role, isSuperuser } = useAuth();
+  const { activeBrandCode } = useBrands();
   const [appVersion, setAppVersion] = useState<string>('');
   const [checking, setChecking] = useState(false);
 
+  const isGemora = activeBrandCode === 'GEMORA';
+  const groups = isGemora ? gemoraNavGroups : zevoraNavGroups;
+
   useEffect(() => {
     if (window.electron?.getVersion) {
-      window.electron.getVersion().then((ver) => setAppVersion(ver)).catch(() => { });
+      window.electron.getVersion().then((ver) => setAppVersion(ver)).catch(() => {});
     }
   }, []);
 
@@ -48,15 +53,24 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="flex h-full flex-col bg-ink text-white">
       <div className="flex h-16 shrink-0 items-center gap-2.5 border-b border-white/10 px-5">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-bold">A</div>
-        <div className="leading-tight">
-          <p className="text-sm font-semibold">Avenor</p>
-          <p className="text-[11px] text-white/50">Management System</p>
+        <div
+          className={cx(
+            'flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white',
+            isGemora ? 'bg-accent' : 'bg-standard'
+          )}
+        >
+          {isGemora ? 'G' : 'Z'}
+        </div>
+        <div className="min-w-0 leading-tight">
+          <p className="truncate text-sm font-semibold">{isGemora ? 'Gemora' : 'Zevora Custom'}</p>
+          <p className="truncate text-[11px] text-white/50">
+            {isGemora ? 'Wholesale Clothing' : 'Custom Apparel'}
+          </p>
         </div>
       </div>
       <nav className="flex-1 overflow-y-auto px-3 py-4" aria-label="Main">
-        {navGroups.map((group) => {
-          const items = group.items.filter((i) => canAccess(i, role));
+        {groups.map((group) => {
+          const items = group.items.filter((i) => canAccess(i, role, isSuperuser));
           if (items.length === 0) return null;
           return (
             <div key={group.label} className="mb-5">
@@ -66,7 +80,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                   <li key={item.to}>
                     <NavLink
                       to={item.to}
-                      end={item.to === '/'}
+                      end={item.to === '/' || item.to === '/gemora'}
                       onClick={onNavigate}
                       className={({ isActive }) =>
                         cx(
@@ -85,9 +99,9 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
       </nav>
-      <div className="border-t border-white/10 px-4 py-3 flex items-center justify-between text-[11px] text-white/50">
+      <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-[11px] text-white/50">
         <div>
-          <p className="font-medium text-white/70">Avenor Apparel (Pvt) Ltd</p>
+          <p className="font-medium text-white/70">Avenor (Pvt) Ltd</p>
           <p className="text-[10px] text-white/40">{appVersion ? `v${appVersion}` : 'Desktop'}</p>
         </div>
         {window.electron && (
@@ -95,7 +109,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
             type="button"
             onClick={handleManualCheck}
             disabled={checking}
-            className="flex items-center gap-1 rounded px-2 py-1 text-[10px] text-white/60 hover:bg-white/10 hover:text-white transition-colors disabled:opacity-50"
+            className="flex items-center gap-1 rounded px-2 py-1 text-[10px] text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50"
             title="Check for updates"
           >
             <RefreshCwIcon className={cx('h-3 w-3', checking && 'animate-spin')} />

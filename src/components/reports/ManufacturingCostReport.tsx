@@ -46,7 +46,7 @@ export function ManufacturingCostReport() {
     [status, scope, q, from, to]
   );
 
-  const scopeLabel = [STATUS_OPTIONS.find((o) => o.value === status)?.label, scopedBrand?.name ?? 'All brands', from || to ? `${from || '…'} to ${to || '…'}` : null].
+  const scopeLabel = [STATUS_OPTIONS.find((o) => o.value === status)?.label, scopedBrand?.name ?? 'Zevora Custom', from || to ? `${from || '…'} to ${to || '…'}` : null].
   filter(Boolean).
   join(' · ');
 

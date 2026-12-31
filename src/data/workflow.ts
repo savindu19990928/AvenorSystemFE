@@ -1,4 +1,4 @@
-import type { OrderStatus, Role, StageName } from '../types/api';
+import type { BrandCode, OrderStatus, Role, StageName } from '../types/api';
 
 export const ORDER_PIPELINE: OrderStatus[] = [
 'CUSTOMER_INQUIRY',
@@ -53,13 +53,20 @@ export const ROLE_LABELS: Record<Role, string> = {
   ADMIN: 'Admin',
   PRODUCT_MANAGER: 'Product Manager',
   SALES: 'Sales',
+  SALESMAN: 'Salesman',
   PRODUCTION: 'Production',
   STORE_KEEPER: 'Store Keeper',
   ACCOUNTS: 'Accounts',
   DELIVERY: 'Delivery'
 };
 
-export const ROLES: Role[] = ['ADMIN', 'PRODUCT_MANAGER', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'];
+export const ZEVORA_ROLES: Role[] = ['ADMIN', 'PRODUCT_MANAGER', 'SALES', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'];
+export const GEMORA_ROLES: Role[] = ['ADMIN', 'PRODUCT_MANAGER', 'SALES', 'SALESMAN', 'PRODUCTION', 'STORE_KEEPER', 'ACCOUNTS', 'DELIVERY'];
+export const ROLES: Role[] = ZEVORA_ROLES;
+
+export function rolesForBrand(code: BrandCode): Role[] {
+  return code === 'GEMORA' ? GEMORA_ROLES : ZEVORA_ROLES;
+}
 
 export const CUSTOMER_TYPES = [
 { value: 'CORPORATE', label: 'Corporate' },
